@@ -1,0 +1,88 @@
+version: 2
+
+sources:
+
+  - name: SQL_SERVER_DBO # name of the source 
+    description: >
+      Raw data for events demo from SQL_Server Database.
+    schema: SQL_SERVER_DBO # this is the schema our raw data lives in
+    database: ALUMNO29_DEV_BRONZE_DB # this is the name of our database
+
+    quoting:
+      database: false
+      schema: false
+      identifier: false
+
+    freshness:
+      warn_after: {count: 1000, period: day}
+      error_after: {count: 1000, period: day}
+
+    tables:
+
+      - name: events
+        description: >
+          Data about events in the platform of demo.
+        columns:
+          - name: event_id
+            description: >
+              UUID of each unique event on the platform.
+            data_tests:
+              - not_null
+              - unique
+          - name: session_id
+            description: >
+              UUID of each browsing session on the platform which can contain many events.
+            data_tests:
+              - not_null
+          - name: user_id
+            description: >
+              UUID of the user that this event is associated with.
+            data_tests:
+              - not_null
+          - name: page_url
+            description: >
+              URL that the event happened on.
+            data_tests:
+              - not_null
+          - name: created_at
+            description: >
+              Timestamp of the event (UTC).
+            data_tests:
+              - not_null
+          - name: event_type
+            description: >
+              Type of event.
+            data_tests:
+              - not_null
+          - name: order_id
+            description: >
+              If the event is specific to an order (mostly used for checkout).
+          - name: product_id
+            description: >
+              If the event is specific to a product.
+          - name: _fivetran_synced
+            description: >
+              Date that the data was loaded.
+            data_tests:
+              - not_null
+
+##############################################################################
+
+      - name: PROMOS
+        loaded_at_field: _fivetran_synced
+      - name: ADDRESSES
+        loaded_at_field: _fivetran_synced
+      - name: ORDERS
+        loaded_at_field: _fivetran_synced
+      - name: USERS
+        loaded_at_field: _fivetran_synced
+      - name: PRODUCTS
+        loaded_at_field: _fivetran_synced
+      - name: ORDERS_ITEMS
+        loaded_at_field: _fivetran_synced
+      - name: EVENTS
+        loaded_at_field: _fivetran_synced
+      - name: EMAIL_USERS
+        loaded_at_field: _fivetran_synced
+      - name: PHONE_USER
+        loaded_at_field: _fivetran_synced
