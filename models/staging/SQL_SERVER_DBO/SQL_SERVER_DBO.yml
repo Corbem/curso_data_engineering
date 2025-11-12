@@ -6,7 +6,9 @@ sources:
     description: >
       Raw data for events demo from SQL_Server Database.
     schema: SQL_SERVER_DBO # this is the schema our raw data lives in
-    database: ALUMNO29_DEV_BRONZE_DB # this is the name of our database
+    #database: ALUMNO29_DEV_BRONZE_DB # this is the name of our database
+    database: "{{ env_var('DBT_ENVIRONMENTS') }}_BRONZE_DB" # this is the name of our database
+
 
     quoting:
       database: false
